@@ -1,0 +1,5 @@
+Run the script on the PC
+Open PowerShell in the folder where Collect-SystemInventory.ps1 is saved and run:
+powershell -ExecutionPolicy Bypass -File .\Collect-SystemInventory.ps1 -WebAppUrl "YOUR_URL" -Token "YOUR_TOKEN". 
+When it prints 'Upload result: ok - added ...',
+go back to IT_Inventory and you will see a new 'Inventory' tab with your PC's row.
