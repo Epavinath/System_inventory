@@ -1,3 +1,31 @@
+Steps:
+1
+Open the sheet
+In Google Drive, double-click IT_Inventory (the highlighted file in your screenshot) so it opens as a spreadsheet in a new tab.
+2
+Open Apps Script
+In the sheet's top menu click Extensions, then Apps Script. A new tab opens with a code editor containing a few lines like 'function myFunction()'.
+3
+Paste the code
+Click inside the editor, press Ctrl+A to select everything and Delete. Now open the Code.gs file I gave you (right-click, Open with Notepad), copy all its text, and paste it into the editor.
+4
+Set your secret token
+On the line 'const TOKEN = ...' replace CHANGE_THIS_TO_A_LONG_RANDOM_SECRET with your own password-like text, for example Yukra@Inv2026xK9. Keep the quotes. Press Ctrl+S to save, and note down this token.
+5
+Deploy as Web app
+Click the blue Deploy button at top right, then New deployment. Click the gear icon next to 'Select type' and choose Web app. Set 'Execute as' to Me and 'Who has access' to Anyone. Click Deploy.
+6
+Authorize access
+Click Authorize access and choose your Google account. If you see 'Google hasn't verified this app', click Advanced, then 'Go to (project name) (unsafe)', then Allow. This warning is normal because you wrote the script yourself.
+7
+Copy the Web app URL
+After deploying, a window shows a Web app URL ending in /exec. Click Copy and paste it into Notepad for now.
+8
+Run the script on the PC
+Open PowerShell in the folder where Collect-SystemInventory.ps1 is saved and run: powershell -ExecutionPolicy Bypass -File .\Collect-SystemInventory.ps1 -WebAppUrl "YOUR_URL" -Token "YOUR_TOKEN". When it prints 'Upload result: ok - added ...', go back to IT_Inventory and you will see a new 'Inventory' tab with your PC's row.
+
+
+
 Run the script on the PC
 Open PowerShell in the folder where Collect-SystemInventory.ps1 is saved and run:
 powershell -ExecutionPolicy Bypass -File .\Collect-SystemInventory.ps1 -WebAppUrl "YOUR_URL" -Token "YOUR_TOKEN". 
